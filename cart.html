@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart</title>
+  <link rel="icon" type="image/x-icon" href="./Images/logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light py-3 shadow">
+    <a class="navbar-brand" href="index.html">
+      <img src="Images/logo.png" width="60" alt="Logo">
+    </a>
+    <h4 class="ml-3">Shopping Cart</h4>
+  </nav>
+
+  <!-- Cart Section -->
+  <div class="container py-5">
+    <div id="cartItems" class="row"></div>
+    <div class="text-right mt-4">
+      <h4>Total: <span id="cartTotal">₹0</span></h4>
+      <button class="btn btn-success mt-2">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Demo cart data
+    let cart = [
+      { name: "Green Dress", price: 4000, img: "Images/product1.avif", qty: 1 },
+      { name: "Stylish Dress", price: 5000, img: "Images/product4.avif", qty: 2 }
+    ];
+
+    function renderCart() {
+      let output = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        output = `<p class="text-center text-danger">Your cart is empty.</p>`;
+      } else {
+        cart.forEach((item, index) => {
+          total += item.price * item.qty;
+          output += `
+            <div class="col-md-12 mb-3">
+              <div class="card shadow-sm p-3 d-flex flex-row align-items-center">
+                <img src="${item.img}" class="img-fluid mr-3" width="80">
+                <div>
+                  <h5>${item.name}</h5>
+                  <p>Price: ₹${item.price} x ${item.qty}</p>
+                </div>
+                <button class="btn btn-sm btn-danger ml-auto" onclick="removeItem(${index})">Remove</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      document.getElementById("cartItems").innerHTML = output;
+      document.getElementById("cartTotal").innerText = "₹" + total;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

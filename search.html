@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Products</title>
+  <link rel="icon" type="image/x-icon" href="./Images/logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light py-3 shadow">
+    <a class="navbar-brand" href="index.html">
+      <img src="Images/logo.png" width="60" alt="Logo">
+    </a>
+    <h4 class="ml-3">Search Products</h4>
+  </nav>
+
+  <!-- Search Section -->
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <form id="searchForm" class="input-group mb-3">
+          <input type="text" id="searchInput" class="form-control" placeholder="Search for products..." required>
+          <div class="input-group-append">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+        <div id="searchResults" class="row"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    const products = [
+      { name: "Green Dress", price: "₹4000", img: "Images/product1.avif" },
+      { name: "Stylish Dress", price: "₹5000", img: "Images/product4.avif" },
+      { name: "Modern Outfit", price: "₹4500", img: "Images/product2.avif" }
+    ];
+
+    document.getElementById("searchForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const results = products.filter(p => p.name.toLowerCase().includes(query));
+
+      let output = "";
+      if (results.length > 0) {
+        results.forEach(p => {
+          output += `
+            <div class="col-md-4 mb-4">
+              <div class="card shadow-sm">
+                <img src="${p.img}" class="card-img-top" alt="${p.name}">
+                <div class="card-body text-center">
+                  <h5>${p.name}</h5>
+                  <p class="text-success font-weight-bold">${p.price}</p>
+                  <a href="cart.html" class="btn btn-sm btn-primary">Add to Cart</a>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      } else {
+        output = `<p class="text-danger text-center">No products found!</p>`;
+      }
+      document.getElementById("searchResults").innerHTML = output;
+    });
+  </script>
+</body>
+</html>
